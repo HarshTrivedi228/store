@@ -9,4 +9,51 @@
  * Consider organizing styles into separate files for maintainability.
  */
 /* app/assets/stylesheets/application.css */
+
+.flash-message {
+  padding: 12px 18px;
+  border-radius: 8px;
+  margin: 10px auto;
+  width: fit-content;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+/* Notice = green */
+.flash-notice {
+  background-color: #28a745;
+  color: white;
+}
+
+/* Alert = red */
+.flash-alert {
+  background-color: #dc3545;
+  color: white;
+}
+
+
+.notifications-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 300px;
+  z-index: 9999;
+}
+
+.notification {
+  background-color: #28a745;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
 @import "tasks";
+@import "bootstrap";

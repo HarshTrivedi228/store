@@ -1,6 +1,7 @@
 class TasksController < ApplicationController
   before_action :authenticate_user!
 
+  # ✅ List tasks
   def index
     if current_user.admin?
       @tasks = Task.all
@@ -15,72 +16,84 @@ class TasksController < ApplicationController
     end
   end
 
+  # ✅ Show single task
   def show
     @task = current_user.admin? ? Task.find(params[:id]) : current_user.tasks.find(params[:id])
   end
 
+  # ✅ New task
   def new
     @task = Task.new
   end
 
+  # ✅ Create task
   def create
     @task = current_user.tasks.new(task_params)
-    if @task.save
-      # ✅ Real-time notification for the logged-in user
-      NotificationChannel.broadcast_to(
-        current_user,
-        message: "🎉 New Task Created: #{@task.title}"
-      )
 
-      redirect_to tasks_path, notice: "Task created successfully!"
-    else
-      respond_to do |format|
-        format.turbo_stream
-        format.html { render :new, status: :unprocessable_entity }
+    if @task.save
+      # Real-time notification
+      NotificationChannel.broadcast_to(current_user, message: "Task '#{@task.title}' created successfully 🚀")
+
+      # Flash for admin or normal user
+      if current_user.admin?
+        flash[:admin_alert] = "Task Created by #{current_user.email}: #{@task.attributes.slice('title','description','due_date','status')}"
+      else
+        flash[:notice] = "Task '#{@task.title}' created successfully"
       end
+
+      redirect_to tasks_path
+    else
+      render :new, status: :unprocessable_entity
     end
   end
 
+  # ✅ Edit task
   def edit
     @task = Task.find(params[:id])
   end
 
+  # ✅ Update task
   def update
     @task = Task.find(params[:id])
+
     if @task.update(task_params)
-      NotificationChannel.broadcast_to(
-        current_user,
-        message: "✅ Task Updated: #{@task.title}"
-      )
-      redirect_to @task, notice: "Task updated successfully!"
+      # Track only relevant changes
+      changes = @task.previous_changes.slice("title", "description", "due_date", "status")
+
+      if current_user.admin? && changes.any?
+        flash[:admin_alert] = "Task ##{@task.id} updated by #{current_user.email}: " +
+                              changes.map { |k, v| "#{k} changed from '#{v[0]}' to '#{v[1]}'" }.join("; ")
+      else
+        flash[:notice] = "Task updated successfully!"
+      end
+
+      # Real-time notification
+     
+
+      redirect_to tasks_path
     else
-      render :edit
+      render :edit, status: :unprocessable_entity
     end
   end
 
+  # ✅ Delete task
   def destroy
     @task = Task.find(params[:id])
     title = @task.title
     @task.destroy
 
-    # ✅ Real-time delete notification
-    NotificationChannel.broadcast_to(
-      current_user,
-      message: "🗑️ Task Deleted: #{title}"
-    )
+    if current_user.admin?
+      flash[:admin_alert] = "Task Deleted by #{current_user.email}: '#{title}'"
+    else
+      flash[:notice] = "Task deleted successfully!"
+    end
 
-    redirect_to tasks_path, notice: "Task deleted successfully!"
+    redirect_to tasks_path
   end
 
   private
 
-  def authorize_admin
-    unless current_user.admin?
-      flash[:alert] = "Access denied! Only Admin can access this page."
-      redirect_to root_path
-    end
-  end
-
+  # Strong parameters
   def task_params
     params.require(:task).permit(:title, :description, :due_date, :status)
   end

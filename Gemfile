@@ -74,3 +74,6 @@ end
 
 gem "devise", "~> 4.9"
 gem 'redis', '~> 5.0'
+# Gemfile
+gem 'bootstrap', '~> 5.3.5'
+gem 'cssbundling-rails'
