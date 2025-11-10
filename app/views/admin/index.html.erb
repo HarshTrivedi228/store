@@ -1,0 +1,15 @@
+<h1>Admin Dashboard</h1>
+
+<h2>All Users</h2>
+<ul>
+  <% @accounts.each do |a| %>
+    <li><%= a.email %> (<%= a.role %>)</li>
+  <% end %>
+</ul>
+
+<h2>All Works</h2>
+<ul>
+  <% @works.each do |w| %>
+    <li><%= w.title %> by <%= w.account.email %></li>
+  <% end %>
+</ul>

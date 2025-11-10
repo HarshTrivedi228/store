@@ -1,0 +1,49 @@
+<%= form_with(model: @task, local: true, data: { turbo: false }) do |form| %>
+
+  <% if @task.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@task.errors.count, "error") %> prohibited this task from being saved:</h2>
+      <ul>
+        <% @task.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %> 
+
+  <div>
+    <%= form.label :title %><br>
+    <%= form.text_field :title %>
+    <% if @task.errors[:title].any? %>
+      <div style="color: red;"><%= @task.errors[:title].first %></div>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label :description %><br>
+    <%= form.text_area :description %>
+    <% if @task.errors[:description].any? %>
+      <div style="color: red;"><%= @task.errors[:description].first %></div>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label :due_date %><br>
+    <%= form.date_select :due_date %>
+    <% if @task.errors[:due_date].any? %>
+      <div style="color: red;"><%= @task.errors[:due_date].first %></div>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label :status %><br>
+    <%= form.select :status, options_for_select(%w[pending in_progress completed], @task.status) %>
+    <% if @task.errors[:status].any? %>
+      <div style="color: red;"><%= @task.errors[:status].first %></div>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.submit "Create Task" %>
+  </div>
+<% end %>

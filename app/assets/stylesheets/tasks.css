@@ -1,0 +1,42 @@
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background-color: #f2f2f2;
+}
+
+a {
+  text-decoration: none;
+  color: blue;
+}
+
+a:hover {
+  color: rgb(46, 0, 139);
+}
+
+#error_explanation {
+  border: 2px solid red;
+  background-color: #f8d7da;
+  padding: 10px;
+  margin-bottom: 20px;
+  color: #721c24;
+  border-radius: 5px;
+}
+
+#error_explanation h2 {
+  margin-top: 0;
+}
+
+#error_explanation ul {
+  margin: 0;
+  padding-left: 20px;
+}

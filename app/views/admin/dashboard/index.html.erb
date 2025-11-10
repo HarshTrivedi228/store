@@ -1,0 +1,17 @@
+<h1>Admin Dashboard</h1>
+<h1>Admin Dashboard</h1>
+
+
+<h3>All Accounts</h3>
+<ul>
+  <% @accounts.each do |acc| %>
+    <li><%= acc.name %> (<%= acc.role %>)</li>
+  <% end %>
+</ul>
+
+<h3>All Works</h3>
+<ul>
+  <% @works.each do |work| %>
+    <li><%= work.title %> — <%= work.account.name %></li>
+  <% end %>
+</ul>

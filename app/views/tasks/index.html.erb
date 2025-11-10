@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+      }
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+      nav {
+        text-align: right;
+        margin-bottom: 20px;
+      }
+      .btn {
+        text-decoration: none;
+        padding: 8px 15px;
+        border-radius: 6px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+      .logout-btn {
+        background-color: #dc3545;
+        color: white;
+      }
+
+      .logout-btn:hover {
+        background-color: #b02a37;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+      }
+      th {
+        background-color: #f2f2f2;
+      }
+
+      a {
+        color: #007bff;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  
+
+   <h1>
+   <p>Welcome, <%= current_user.name %></p>
+   </h1>
+   
+
+ 
+    <nav>
+      <% if user_signed_in? %>
+        <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "btn logout-btn" %>
+      <% end %>
+    </nav>
+<% if current_user.admin? %>
+  <h1 style="
+    text-align: center;
+    margin-top: 30px;
+    color: #2c3e50;
+    font-family: 'Poppins', sans-serif;
+  ">
+    Admin Dashboard
+  </h1>
+
+  <div style="
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  ">
+    <div style="
+      background: #e3f2fd;
+      padding: 30px 50px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      min-width: 180px;
+      transition: transform 0.2s;
+    ">
+      <h3 style="color: #1565c0;">Total Users</h3>
+      <p style="font-size: 22px; font-weight: bold;"><%= @total_users %></p>
+    </div>
+
+    <div style="
+      background: #fff3cd;
+      padding: 30px 50px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      min-width: 180px;
+      transition: transform 0.2s;
+    ">
+      <h3 style="color: #856404;">Total Tasks</h3>
+      <p style="font-size: 22px; font-weight: bold;"><%= @total_tasks %></p>
+    </div>
+
+    <div style="
+      background: #d4edda;
+      padding: 30px 50px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      min-width: 180px;
+      transition: transform 0.2s;
+    ">
+      <h3 style="color: #155724;">Completed</h3>
+      <p style="font-size: 22px; font-weight: bold;"><%= @completed_tasks %></p>
+    </div>
+
+    <div style="
+      background: #f8d7da;
+      padding: 30px 50px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      min-width: 180px;
+      transition: transform 0.2s;
+    ">
+      <h3 style="color: #721c24;">Pending</h3>
+      <p style="font-size: 22px; font-weight: bold;"><%= @pending_tasks %></p>
+    </div>
+  </div>
+
+  <div style="
+    margin: 40px auto;
+    background: cyan;
+    padding: 30px 50px;
+    border-radius: 12px;
+    text-align: center;
+    width: fit-content;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  ">
+    <h3 style="color: red">Due Today Tasks</h3>
+    <p style="font-size: 22px; font-weight: bold;"><%= @due_today %></p>
+  </div>
+<% end %>
+
+
+
+
+    <h1>Tasks List</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th colspan="3"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @tasks.each do |task| %>
+          <tr>
+            <td><%= task.title %></td>
+            <td><%= task.due_date %></td>
+            <td><%= task.status %></td>
+            <td><%= link_to 'Show', task %></td>
+            <td><%= link_to 'Edit', edit_task_path(task) %></td>
+            <td><%= link_to 'Delete', task, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <%= link_to 'New Task', new_task_path %>
+
+    <% if current_user.admin? %>
+  <h2>Users List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><%= user.name %></td>
+          <td><%= user.email %></td>
+          <td>
+<% if current_user.admin? %>
+          
+
+
+          <%= link_to 'Delete', user_path(user), data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %></td>
+        <% end %>
+          
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+  </body>
+</html>

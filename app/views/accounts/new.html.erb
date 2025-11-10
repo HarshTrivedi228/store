@@ -1,0 +1,10 @@
+<h1>Signup</h1>
+
+<%= form_with model: @account, url: signup_path do |f| %>
+  <p><%= f.label :name %><br><%= f.text_field :name %></p>
+  <p><%= f.label :email %><br><%= f.email_field :email %></p>
+  <p><%= f.label :password %><br><%= f.password_field :password %></p>
+  <p><%= f.label :password_confirmation %><br><%= f.password_field :password_confirmation %></p>
+  <p><%= f.label :role %><br><%= f.select :role, ["user", "admin"] %></p>
+  <p><%= f.submit "Signup" %></p>
+<% end %>

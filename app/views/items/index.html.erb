@@ -1,0 +1,10 @@
+<h1>Items List</h1>
+
+<ul>
+  <% @items.each do |item| %>
+    <li>
+      <strong>Name:</strong> <%= item.name %> |
+      <strong>Price:</strong> <%= item.price %>
+    </li>
+  <% end %>
+</ul>
